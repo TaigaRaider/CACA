@@ -19,7 +19,7 @@ class Calculator {
   evaluate() {
     try {
       let value = this.input.value;
-      value = value.replaceAll("✓", "math.sqrt(");
+      value = value.replaceAll("✓", "sqrt");
       const result = math.evaluate(value, {
         sin: (x) => math.sin(math.unit(x, "deg")),
         cos: (x) => math.cos(math.unit(x, "deg")),
@@ -52,7 +52,8 @@ class Calculator {
       value === "sin" ||
       value === "cos" ||
       value === "tan" ||
-      value === "log"
+      value === "log" ||
+      value === "✓"
     ) {
       this.input.value += value + "(";
     } 
